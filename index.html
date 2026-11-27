@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Sapa Menggunakan AJAX dan PHP</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 50px auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        button {
+            display: block;
+            margin: auto;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        h3 {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        #response {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 5px;
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            min-height: 40px;
+        }
+
+        .success {
+            background-color: #e8ffe8 !important;
+            border-color: #8ddd8d !important;
+            color: #198754;
+        }
+
+        .error {
+            background-color: #ffe8e8 !important;
+            border-color: #ff9999 !important;
+            color: #dc3545;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Form Sapa Menggunakan AJAX dan PHP</h2>
+
+        <form id="formSapa">
+            <label for="nama">Masukkan Nama Anda:</label>
+
+            <input type="text" id="nama" name="nama" placeholder="Contoh: Alex">
+
+            <button type="submit">Kirim</button>
+        </form>
+
+        <h3>Respon Server:</h3>
+
+        <div id="response">
+            Menunggu input...
+        </div>
+    </div>
+
+
+    <script>
+        document.getElementById("formSapa").addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const nama = document.getElementById("nama").value;
+            const response = document.getElementById("response");
+
+            response.className = "";
+            response.innerHTML = "Memproses...";
+
+            try {
+                const hasil = await fetch("server.php", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/x-www-form-urlencoded"
+                    },
+                    body: "nama=" + encodeURIComponent(nama)
+                });
+
+                const data = await hasil.text();
+
+                if (!hasil.ok) {
+                    throw new Error("HTTP Error: " + hasil.status);
+                }
+
+                response.innerHTML = data;
+
+                if (nama.trim() === "") {
+                    response.className = "error";
+                } else {
+                    response.className = "success";
+                }
+
+            } catch (error) {
+                response.className = "error";
+                response.innerHTML = "Gagal menghubungi server: " + error.message;
+                console.error(error);
+            }
+        });
+    </script>
+
+
+</body>
+
+</html>
