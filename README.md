@@ -1,0 +1,7 @@
+## 1. Pengertian AJAX dan Cara Kerjanya
+
+AJAX (Asynchronous JavaScript and XML) adalah teknik pengembangan web yang memungkinkan halaman web berkomunikasi dengan server secara asynchronous tanpa harus memuat ulang seluruh halaman (reload). AJAX menggunakan JavaScript untuk mengirim permintaan ke server, menerima respons, dan memperbarui bagian tertentu pada halaman web secara dinamis. Cara kerjanya dimulai ketika pengguna melakukan suatu aksi, kemudian JavaScript mengirim request ke server melalui XMLHttpRequest atau Fetch API. Server memproses permintaan tersebut dan mengirimkan respons kembali, lalu JavaScript menampilkan hasilnya pada halaman web tanpa mengganggu bagian halaman lainnya. Dengan demikian, website menjadi lebih cepat, interaktif, dan responsif.
+
+## 2. Contoh Penggunaan AJAX untuk Meningkatkan User Experience
+
+Contoh penggunaan AJAX dalam kehidupan nyata adalah fitur pencarian otomatis (autocomplete) pada mesin pencari seperti Google. Ketika pengguna mengetik kata kunci pada kolom pencarian, AJAX mengirimkan data input ke server secara otomatis tanpa perlu menekan tombol pencarian atau memuat ulang halaman. Server kemudian mengembalikan rekomendasi kata atau hasil pencarian yang relevan, lalu ditampilkan secara langsung. Fitur ini meningkatkan User Experience karena pengguna dapat memperoleh informasi lebih cepat, mengurangi langkah interaksi, dan membuat proses pencarian menjadi lebih praktis serta nyaman.
